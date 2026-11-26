@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salas VIP · AIJS · Recomendaciones Estratégicas</title>
+<meta name="description" content="Presentación multimedia de las recomendaciones estratégicas para la próxima fase de las Salas VIP del Aeropuerto Internacional Juan Santamaría (SJO). YCP Renoir para AERIS.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%230a1440'/><path d='M6 16c3-6 7-9 12-10' stroke='%232a8dff' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>">
+<style>
+@font-face{font-family:Mont;src:url(assets/fonts/Montserrat.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-Regular.otf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-Medium.otf);font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600;font-display:swap}
+@font-face{font-family:Cardo;src:url(assets/fonts/Cardo-Italic.ttf);font-style:italic;font-display:swap}
+:root{--bg:#050a22;--navy:#0a1440;--blue:#2a8dff;--sky:#9fd0ff;--gold:#d8aa45;--gold2:#f0cf86;--mut:#aab6dc;--mut2:#7a88b8;--line:rgba(160,185,255,.16);--card:rgba(20,36,96,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;
+  background-image:radial-gradient(90% 60% at 80% -10%,#16307c 0%,rgba(10,20,64,.6) 40%,transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(216,170,69,.08),transparent 70%);background-attachment:fixed}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+header.top img{height:30px}
+header.top nav{display:flex;gap:26px;font:600 12px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+header.top nav a{text-decoration:none}header.top nav a:hover{color:var(--gold2)}
+.hero{padding:30px 0 34px}
+.kick{font:600 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.hero h1{font:800 clamp(44px,7vw,96px)/.98 Mont;letter-spacing:-.02em;margin:16px 0 14px;background:linear-gradient(90deg,#fff,#cfe6ff 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font:400 clamp(17px,1.6vw,21px)/1.5 Inter;color:#d7def7;max-width:820px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{border:1px solid var(--line);background:rgba(14,26,74,.6);border-radius:99px;padding:8px 16px;font:500 13px Inter;color:#e3e9ff}
+.pill.g{border-color:rgba(216,170,69,.5);color:var(--gold2)}
+
+/* player */
+.player{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px var(--line);aspect-ratio:16/9;user-select:none}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050a22;opacity:0}
+.player video.on{opacity:1}
+.poster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:center/cover no-repeat;cursor:pointer;transition:opacity .5s}
+.poster .big{width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.poster:hover .big{transform:scale(1.07)}
+.poster .big svg{width:40px;height:40px;fill:#fff;margin-left:6px}
+.poster .hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font:500 14px Inter;color:#dbe3ff}
+.cc{position:absolute;left:8%;right:8%;bottom:11%;text-align:center;pointer-events:none;transition:bottom .3s}
+.cc span{display:inline;background:rgba(3,7,25,.78);color:#fff;font:500 clamp(13px,1.75vw,24px)/1.5 Inter;padding:.15em .5em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:pre-line}
+.player.ui .cc{bottom:17%}
+.ctrl{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(2,5,20,.85));opacity:0;transition:opacity .3s}
+.player.ui .ctrl,.player.paused .ctrl{opacity:1}
+.bar{position:relative;height:18px;cursor:pointer;display:flex;align-items:center}
+.bar .tr{position:absolute;left:0;right:0;height:4px;border-radius:4px;background:rgba(255,255,255,.18);transition:height .15s}
+.bar:hover .tr{height:7px}
+.bar .bf{position:absolute;left:0;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.bar .mk{position:absolute;top:50%;width:2px;height:10px;margin-top:-5px;background:rgba(5,10,34,.9)}
+.bar .tip{position:absolute;bottom:22px;transform:translateX(-50%);background:rgba(5,10,34,.95);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font:500 12px Inter;white-space:nowrap;pointer-events:none;opacity:0}
+.bar:hover .tip{opacity:1}
+.row{display:flex;align-items:center;gap:14px;margin-top:8px}
+.btn{background:none;border:0;color:#fff;cursor:pointer;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn.txt{width:auto;padding:0 10px;font:700 13px Inter;letter-spacing:.06em}
+.btn.txt.off{opacity:.45}
+.time{font:500 13px Inter;color:#dbe3ff;font-variant-numeric:tabular-nums}
+.chapname{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.vol{width:90px;accent-color:var(--gold)}
+.spin{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--gold2);animation:sp 1s linear infinite;display:none}
+.player.wait .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+section{padding:70px 0 10px}
+h2{font:800 clamp(30px,3.6vw,46px)/1.05 Mont;letter-spacing:-.01em;margin:12px 0 26px}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.chap{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 20px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s;text-align:left;color:#fff;font:inherit}
+.chap:hover{border-color:rgba(216,170,69,.6);transform:translateY(-2px)}
+.chap.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(216,170,69,.18),rgba(20,36,96,.5))}
+.chap .n{font:700 12px Inter;letter-spacing:.16em;color:var(--gold2)}
+.chap .t{font:700 18px/1.25 Mont;margin:8px 0 6px}
+.chap .d{font:500 13px Inter;color:var(--mut2)}
+.msg{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.quote{font:italic clamp(26px,3vw,40px)/1.25 Cardo;color:#f3f5ff}
+.quote b{color:var(--gold2);font-weight:400}
+.mov{display:grid;gap:14px}
+.mv{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 22px}
+.mv .h{font:700 12px Inter;letter-spacing:.2em;color:var(--gold2)}
+.mv .b{font:500 15px/1.5 Inter;color:#dbe3ff;margin-top:6px}
+.pdf{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;border:1px solid rgba(216,170,69,.45);border-radius:22px;padding:30px 34px;background:linear-gradient(140deg,rgba(216,170,69,.12),rgba(20,36,96,.45))}
+.pdf .doc{width:92px;height:120px;border-radius:10px;background:#fff;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.pdf .doc:before{content:'';position:absolute;left:12px;right:12px;top:16px;height:22px;background:#0d1a4d;border-radius:3px}
+.pdf .doc:after{content:'';position:absolute;left:12px;right:30px;top:48px;height:46px;background:repeating-linear-gradient(#c9cfe4 0 3px,transparent 3px 9px)}
+.pdf h3{font:800 24px Mont;margin-bottom:6px}
+.pdf p{color:#d7def7;font:400 15px/1.5 Inter}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#0a1440;text-decoration:none;font:700 15px Inter;padding:15px 24px;border-radius:12px;white-space:nowrap}
+.cta:hover{background:var(--gold2)}
+.cta.sec{background:transparent;color:#fff;border:1px solid var(--line)}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+footer{padding:70px 0 50px;color:var(--mut2);font:400 13px/1.6 Inter;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer .lg{display:flex;align-items:center;gap:24px}
+footer img{height:26px}
+@media (max-width:820px){.msg{grid-template-columns:1fr}.pdf{grid-template-columns:1fr;text-align:left}header.top nav{display:none}.vol{display:none}.chapname{display:none}}
+:fullscreen .player,.player:fullscreen{border-radius:0}
+.herobg{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(180deg,rgba(5,10,34,.2) 0%,rgba(5,10,34,.45) 60%,#050a22 100%),linear-gradient(90deg,rgba(5,10,34,.8),rgba(5,10,34,0) 75%),url(assets/photos/takeoff_sjo.jpg) 70% 40%/cover no-repeat;z-index:-1}
+body{isolation:isolate}
+.band{position:relative;border-radius:22px;overflow:hidden;margin-top:70px;padding:56px 44px;background:linear-gradient(90deg,rgba(5,10,34,.92),rgba(5,10,34,.55)),url(assets/photos/lounge.jpg) center/cover}
+.band section{padding:0}
+</style>
+</head>
+<body>
+<div class="herobg"></div>
+<div class="wrap">
+  <header class="top">
+    <div style="display:flex;align-items:center;gap:22px"><img src="assets/ycp_white.png" alt="YCP Renoir" style="height:32px"><span style="width:1px;height:28px;background:var(--line)"></span><img src="assets/aeris_white.png" alt="AERIS"></div>
+    <nav><a href="#assistir">Ver</a><a href="#capitulos">Capítulos</a><a href="#pdf">Informe ejecutivo</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="kick">Salas VIP · Aeropuerto Internacional Juan Santamaría (SJO)</div>
+    <h1>La próxima fase de las Salas VIP</h1>
+    <p>Recomendaciones estratégicas para convertir un buen comienzo en una operación consistente: calidad, experiencia y crecimiento.</p>
+    <div class="meta"><span class="pill g">Presentación narrada · <span id="durTxt">11 min</span></span><span class="pill">9 recomendaciones</span><span class="pill">Subtítulos en español</span><span class="pill g">Un documento de YCP Renoir para AERIS · Noviembre de 2026</span></div>
+  </div>
+
+  <div id="assistir" class="player paused" tabindex="0">
+    <div id="vids"></div>
+    <div class="cc" id="cc"></div>
+    <div class="spin"></div>
+    <div class="poster" id="poster" style="background-image:url(assets/poster.jpg)">
+      <div class="big"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></div>
+      <div class="hint">Ver con sonido · narración y banda sonora</div>
+    </div>
+    <div class="ctrl">
+      <div class="bar" id="bar"><div class="tr"><div class="bf" id="bf" style="width:0"></div></div><div class="tip" id="tip"></div></div>
+      <div class="row">
+        <button class="btn" id="bPlay" aria-label="Reproducir/pausar"><svg viewBox="0 0 24 24" id="icPlay"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+        <button class="btn" id="bBack" aria-label="Retroceder 10 segundos"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.5" font-size="6.5" text-anchor="middle" font-family="Inter" font-weight="700">10</text></svg></button>
+        <span class="time"><span id="tCur">0:00</span> / <span id="tDur">0:00</span></span>
+        <span class="chapname" id="chapName"></span>
+        <span class="sp"></span>
+        <button class="btn" id="bMute" aria-label="Sonido"><svg viewBox="0 0 24 24" id="icVol"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="currentColor"/></svg></button>
+        <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <button class="btn txt" id="bCC" aria-label="Subtítulos">CC</button>
+        <button class="btn" id="bFs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="band"><section>
+    <div class="msg">
+      <div>
+        <div class="kick">Mensaje central</div>
+        <p class="quote" style="margin-top:18px">Las Salas VIP venden <b>experiencia</b> a los pasajeros. Cada queja debilita a AERIS en la renegociación con los socios comerciales. Estabilizar la operación ahora, junto con Newrest, es proteger los ingresos recurrentes de esas alianzas y la reputación del AIJS.</p>
+      </div>
+      <div class="mov">
+        <div class="mv"><div class="h">ESTABILIZAR</div><div class="b">1 · Newrest como aliada · 2 · Área de Calidad más presente · 3 · Jefe estratégico, apoyado en datos · 8 · Pendientes del Manual</div></div>
+        <div class="mv"><div class="h">ESTRUCTURAR</div><div class="b">4 · Salas VIP en la Dirección de Operaciones · 5 · Infraestructura y ambiente · 6 · Conteo de entradas y salidas · 7 · LMS y Hiopos</div></div>
+        <div class="mv"><div class="h">CRECER</div><div class="b">9 · Socios comerciales, facturación y nuevos ingresos</div></div>
+      </div>
+    </div>
+  </section></div>
+
+  <section id="capitulos">
+    <div class="kick">Navegación</div>
+    <h2>Capítulos</h2>
+    <div class="chaps" id="chaps"></div>
+  </section>
+
+  <section id="pdf">
+    <div class="pdf">
+      <div class="doc"></div>
+      <div>
+        <div class="kick">Material complementario</div>
+        <h3 style="margin-top:8px">Informe ejecutivo en PDF</h3>
+        <p>9 páginas: resumen ejecutivo, contexto, las nueve recomendaciones en detalle, retorno esperado, próximos pasos y encaminamiento.</p>
+        <div class="dl"><a class="cta sec" href="media/legendas_es.srt" download>Subtítulos (.srt)</a></div>
+        
+      </div>
+      <a class="cta" id="pdfBtn" href="Salas_VIP_AIJS_Informe_Ejecutivo_ES.pdf" target="_blank" rel="noopener" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar PDF</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="lg"><img src="assets/aeris_white.png" alt="AERIS"><img src="assets/ycp_white.png" alt="YCP Renoir"></div>
+    <div style="max-width:620px;text-align:right">Documento ejecutivo de recomendaciones elaborado por YCP Renoir para AERIS · Salas VIP del AIJS · 25 de noviembre de 2026.<br>Narración generada por IA y banda sonora instrumental original. Fotografías: Josue Isai Ramos Figueroa / Unsplash (Aeropuerto Internacional Juan Santamaría) y Pexels.</div>
+  </footer>
+</div>
+
+<script src="media/manifest.js"></script>
+<script>
+(function(){
+  const M = window.MANIFEST; // {total, audio, segments:[{src,start,dur}], chapters:[{title,t}], cues:[[a,b,text]]}
+  const $ = id => document.getElementById(id);
+  const player = $('assistir'), vids = $('vids'), audio = new Audio(M.audio);
+  audio.preload = 'auto';
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+  $('tDur').textContent = fmt(M.total); $('durTxt').textContent = Math.round(M.total/60)+' min';
+  // vídeos por segmento (carregados sob demanda)
+  const V = M.segments.map((s,i) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'none'; v.dataset.i = i; vids.appendChild(v); return v; });
+  const ensure = i => { if (i>=0 && i<V.length && !V[i].src) { V[i].src = M.segments[i].src; V[i].preload = 'auto'; V[i].load(); } };
+  const segAt = t => { let k = 0; for (let i=0;i<M.segments.length;i++) if (t >= M.segments[i].start - 1e-3) k = i; return k; };
+  let cur = -1, playing = false, ccOn = true, waiting = false;
+  function show(k, t){
+    ensure(k); ensure(k+1);
+    if (k !== cur){ V.forEach((v,i)=>{ if(i!==k){ v.classList.remove('on'); if(!v.paused) v.pause(); } }); cur = k; }
+    const v = V[k], lt = t - M.segments[k].start;
+    if (Math.abs(v.currentTime - lt) > 0.3 || v.readyState < 1) { try{ v.currentTime = Math.max(0, lt); }catch(e){} }
+    v.classList.add('on');
+    if (playing && v.paused) v.play().catch(()=>{});
+    if (!playing && !v.paused) v.pause();
+  }
+  V.forEach(v => {
+    v.addEventListener('waiting', () => { if (playing && +v.dataset.i === cur){ waiting = true; audio.pause(); player.classList.add('wait'); } });
+    v.addEventListener('playing', () => { if (waiting && +v.dataset.i === cur){ waiting = false; player.classList.remove('wait'); if (playing) audio.play().catch(()=>{}); } });
+    v.addEventListener('canplay', () => { if (waiting && +v.dataset.i === cur){ waiting = false; player.classList.remove('wait'); if (playing){ v.play().catch(()=>{}); audio.play().catch(()=>{}); } } });
+  });
+  // capítulos
+  const chapEls = M.chapters.map((c,i) => {
+    const b = document.createElement('button'); b.className = 'chap';
+    const nxt = i+1 < M.chapters.length ? M.chapters[i+1].t : M.total;
+    b.innerHTML = `<div class="n">${String(i).padStart(2,'0')} · ${fmt(c.t)}</div><div class="t">${c.title.replace(/^\d\d · /,'')}</div><div class="d">Duración ${fmt(nxt-c.t)}</div>`;
+    b.onclick = () => { seek(c.t + 0.01); play(); player.scrollIntoView({behavior:'smooth',block:'center'}); };
+    $('chaps').appendChild(b); return b;
+  });
+  const bar = $('bar');
+  M.chapters.forEach(c => { if (c.t>0){ const m = document.createElement('div'); m.className='mk'; m.style.left = (c.t/M.total*100)+'%'; bar.appendChild(m);} });
+  function chapAt(t){ let k=0; M.chapters.forEach((c,i)=>{ if (t>=c.t) k=i; }); return k; }
+  function cueAt(t){ for (const c of M.cues) if (t>=c[0] && t<c[1]) return c[2]; return ''; }
+  let lastCue = null, lastChap = -1;
+  function tick(){
+    const t = audio.currentTime;
+    show(segAt(t), t);
+    $('bf').style.width = (t/M.total*100)+'%';
+    $('tCur').textContent = fmt(t);
+    const cc = ccOn ? cueAt(t) : '';
+    if (cc !== lastCue){ $('cc').innerHTML = cc ? '<span>'+cc.replace(/</g,'&lt;')+'</span>' : ''; lastCue = cc; }
+    const k = chapAt(t);
+    if (k !== lastChap){ chapEls.forEach((e,i)=>e.classList.toggle('on', i===k)); $('chapName').textContent = M.chapters[k].title; lastChap = k; }
+    requestAnimationFrame(tick);
+  }
+  function play(){ $('poster').style.opacity = 0; setTimeout(()=>$('poster').style.display='none',500); playing = true; player.classList.remove('paused'); audio.play().catch(()=>{}); setIcon(); }
+  function pause(){ playing = false; audio.pause(); player.classList.add('paused'); setIcon(); }
+  function seek(t){ audio.currentTime = Math.max(0, Math.min(M.total-0.05, t)); show(segAt(audio.currentTime), audio.currentTime); }
+  function setIcon(){ $('icPlay').innerHTML = playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l12-7.5z"/>'; }
+  audio.addEventListener('ended', () => { pause(); });
+  $('poster').onclick = play;
+  $('bPlay').onclick = () => playing ? pause() : play();
+  $('bBack').onclick = () => seek(audio.currentTime - 10);
+  $('bCC').onclick = () => { ccOn = !ccOn; $('bCC').classList.toggle('off', !ccOn); lastCue = null; };
+  $('vol').oninput = e => { audio.volume = +e.target.value; audio.muted = false; };
+  $('bMute').onclick = () => { audio.muted = !audio.muted; $('bMute').style.opacity = audio.muted ? .45 : 1; };
+  $('bFs').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : (player.requestFullscreen || player.webkitRequestFullscreen).call(player); };
+  const pos = e => { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left)/r.width)); };
+  let drag = false;
+  bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); seek(pos(e)*M.total); });
+  bar.addEventListener('pointermove', e => { const p = pos(e), t = p*M.total; $('tip').style.left = (p*100)+'%'; $('tip').textContent = fmt(t)+' · '+M.chapters[chapAt(t)].title; if (drag) seek(t); });
+  bar.addEventListener('pointerup', () => drag = false);
+  let hideT; const poke = () => { player.classList.add('ui'); clearTimeout(hideT); hideT = setTimeout(()=>player.classList.remove('ui'), 2600); };
+  player.addEventListener('pointermove', poke); player.addEventListener('pointerdown', poke);
+  player.addEventListener('click', e => { if (e.target.closest('.ctrl') || e.target.closest('.poster')) return; playing ? pause() : play(); });
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space' || e.key === 'k'){ e.preventDefault(); playing ? pause() : play(); }
+    else if (e.key === 'ArrowRight') seek(audio.currentTime + 5);
+    else if (e.key === 'ArrowLeft') seek(audio.currentTime - 5);
+    else if (e.key === 'c') $('bCC').click();
+    else if (e.key === 'f') $('bFs').click();
+    else if (e.key === 'm') $('bMute').click();
+  });
+  ensure(0); show(0, 0); requestAnimationFrame(tick);
+})();
+</script>
+<script>
+{
+  const btn = document.getElementById('pdfBtn');
+  let dl = null;
+  if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+  btn.addEventListener('click', async e => {
+    if (!dl) return; // fora do visualizador: o link abre o PDF normalmente
+    e.preventDefault();
+    try {
+      const r = await fetch(btn.getAttribute('href'));
+      const blob = await r.blob();
+      await dl.save({ filename: 'Salas_VIP_AIJS_Informe_Ejecutivo_ES.pdf', data: blob });
+    } catch (err) { console.warn('download', err); }
+  });
+}
+</script>
+</body>
+</html>
